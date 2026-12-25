@@ -17,12 +17,14 @@ Where every lab's data came from and what it ran on. I'm explicit about this bec
 | [03 LSASS Dumping](../investigations/lab-03-splunk-lsass.md) | Sysmon XML, 7,974 events | Splunk Attack Range telemetry: two domain controllers attacked with Atomic Red Team T1003.001 | Splunk Enterprise (SPL) | Real attack telemetry |
 | [04 Phishing](../investigations/lab-04-phishing-analysis.md) | Email headers and bodies | TryHackMe Phishing Analysis module samples | Manual header analysis, CyberChef | Real phishing samples, training set |
 | [05 Brute Force](../investigations/lab-05-sentinel-bruteforce.md) | Windows Security log (4625) and a hand-built dataset | My workstation, plus a `datatable` I wrote | Azure Data Explorer (KQL), Event Viewer | Logic tested on simulated data, plus one real local test |
+| [06 IOC Enrichment](../investigations/lab-06-python-enrichment.md) | Indicators from Labs 03 to 05, plus two controls | VirusTotal and AbuseIPDB APIs | Python | Live API results; unit tests use fake responses |
 | [07 AD Brute Force](../investigations/lab-07-ad-bruteforce.md) | Windows Security log (4625, 4624) | Windows Server 2022 domain controller I built in VirtualBox (`lab.local`) | PowerShell, Event Viewer | Real domain telemetry, full attack chain |
 | [08 Kerberoasting](../investigations/lab-08-kerberoasting.md) | Windows Security log (4769) | Same `lab.local` domain controller | PowerShell, Event Viewer | Real domain telemetry, RC4 ticket requests |
 | [09 Compromised IAM Key](../investigations/lab-09-aws-iam-compromise.md) | AWS CloudTrail (management + S3 data events) | My own AWS account (`us-east-2`) | AWS CLI in CloudShell, `jq` | Real cloud telemetry, full breach chain |
 | [10 Automated IR](../investigations/lab-10-aws-automated-ir.md) | AWS CloudTrail → EventBridge events | My own AWS account (`us-east-2`) | EventBridge, Lambda (Python), CloudWatch Logs | Real auto-containment pipeline |
+| [11 AI Workload](../investigations/lab-11-aws-llm-security.md) | CloudWatch Logs (prompts and responses) | My own AWS account (`us-east-2`) | CloudWatch filters, metric filter, alarm | Real AWS logging and alarm; **simulated** model |
 
-Raw evidence for Labs 02 and 03 is in the repo's [`evidence/`](https://github.com/DesiKick/soc-analyst-portfolio/tree/main/evidence) folder.
+Raw evidence for Labs 02 and 03, and the Lab 06 report, is in the repo's [`evidence/`](https://github.com/DesiKick/soc-analyst-portfolio/tree/main/evidence) folder.
 
 ---
 
@@ -35,7 +37,7 @@ Raw evidence for Labs 02 and 03 is in the repo's [`evidence/`](https://github.co
 | **Analyzed in** | Event Viewer, Azure Data Explorer (KQL) | Wireshark | Splunk, with `rex` field extraction | Header analysis, CyberChef |
 | **Output** | Write-up and detection rule | Write-up and detection logic | Write-up and validated detection | Write-up and IOC block list |
 
-Detection rules from every lab are saved in the repo's [`detections/`](https://github.com/DesiKick/soc-analyst-portfolio/tree/main/detections) folder.
+Detection rules from the labs are saved in the repo's [`detections/`](https://github.com/DesiKick/soc-analyst-portfolio/tree/main/detections) folder.
 
 ---
 
@@ -53,13 +55,6 @@ These settings decide what an investigation can see. On any new Windows host I c
 
 ---
 
-## Planned Home Lab Build
+## Where This Is Going
 
-The next step is a small Active Directory lab so future labs run on telemetry I generate end to end:
-
-| Component | Purpose | Status |
-| :--- | :--- | :--- |
-| Windows Server domain controller | Realistic AD authentication and Kerberos events | <span class="pill wip">Planned</span> |
-| Windows 10/11 client with Sysmon | Endpoint telemetry | <span class="pill wip">Planned</span> |
-| Kali Linux attacker VM | Generate brute force, spraying, and lateral movement | <span class="pill wip">Planned</span> |
-| Microsoft Sentinel workspace with Azure Monitor Agent | Run the Lab 05 rules on real data (Lab 05 v2) | <span class="pill wip">Planned</span> |
+Labs 07 and 08 ran on a single domain controller on one PC, so the attacker and the target were the same machine. My [Enterprise Home Lab](../home-lab/index.md) fixes that with separate network zones, a dedicated attacker laptop, and network monitoring between them.

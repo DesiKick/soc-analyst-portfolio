@@ -9,10 +9,11 @@ title: About & Contact
 <p class="tagline">Cybersecurity Analyst &bull; Incident Response &bull; Detection Engineering</p>
 
 <p class="lead">
-Cybersecurity analyst in New York with 4 years of end-to-end breach investigation, ransomware recovery, and cloud and endpoint defense across US enterprise environments. SC-200 and TryHackMe SAL1 certified. Targeting SOC Analyst and Incident Response roles.
+Cybersecurity analyst in New York with nearly 4 years of end-to-end breach investigation, ransomware recovery, and cloud and endpoint defense across US enterprise environments. CompTIA Security+, Microsoft SC-200, and TryHackMe SAL1 certified. Targeting SOC Analyst and Incident Response roles.
 </p>
 
 [:material-file-account: Download Resume (PDF)](assets/files/Mian_Talha_Nayyar_Resume.pdf){ .md-button .md-button--primary }
+[:material-file-document: Cover Letter (PDF)](assets/files/Mian_Talha_Nayyar_Cover_Letter.pdf){ .md-button }
 [:fontawesome-brands-linkedin: LinkedIn](https://www.linkedin.com/in/mian-nayyar){ .md-button }
 [:material-email: Email Me](mailto:talha397@gmail.com){ .md-button }
 
@@ -29,8 +30,9 @@ My work is owning incidents end to end: scoping a compromise, containing it, reb
 ### Independent Security Projects & Detection Engineering | Self-Directed
 *2025 to Present*
 
-* Engineered automated cloud incident response and SOAR workflows in AWS using CloudTrail, EventBridge, and Python Lambda to detect compromised IAM credentials and revoke the key within seconds, with no analyst involved ([Lab 10](investigations/lab-10-aws-automated-ir.md)).
-* Authored incident response runbooks, KQL threat-hunting queries, and MITRE ATT&CK-mapped breach reconstructions ([Lab 09](investigations/lab-09-aws-iam-compromise.md)); earned Microsoft SC-200 and TryHackMe SAL1 while completing CompTIA Security+.
+* Engineered automated cloud incident response and SOAR workflows in AWS using CloudTrail, EventBridge, and Python Lambda to detect compromised IAM credentials and disable the key in under two minutes, with no analyst involved ([Lab 10](investigations/lab-10-aws-automated-ir.md)).
+* Authored incident response runbooks, KQL threat-hunting queries, and MITRE ATT&CK-mapped breach reconstructions ([Lab 09](investigations/lab-09-aws-iam-compromise.md)); earned CompTIA Security+, Microsoft SC-200, and TryHackMe SAL1.
+* Building a segmented [enterprise home lab](home-lab/index.md) on Proxmox and OPNsense.
 
 ### IT Contractor, Incident Response and Endpoint Security | Rethinking Consulting Services (RTCS)
 *08/2021 to 06/2025 | US client sites*
@@ -69,7 +71,7 @@ My work is owning incidents end to end: scoping a compromise, containing it, reb
 | :--- | :--- |
 | Microsoft Certified: Security Operations Analyst Associate (SC-200) | <span class="pill done">Earned 09/2026</span> |
 | TryHackMe Security Analyst Level 1 (SAL1) | <span class="pill done">Earned 2026</span> |
-| CompTIA Security+ | <span class="pill wip">In progress</span> |
+| CompTIA Security+ (SY0-701) | <span class="pill done">Earned 12/2026</span> |
 | B.S. Information Technology, New York City College of Technology | 06/2020 |
 | Advanced Security and Networking Bootcamp, TechScope Learning | 07/2022 |
 

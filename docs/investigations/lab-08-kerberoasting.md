@@ -127,7 +127,6 @@ SecurityEvent
 | where EventID == 4769
 | where TicketEncryptionType == "0x17"            // RC4, the weak, crackable type
 | where ServiceName !endswith "$" and ServiceName != "krbtgt"
-| where TicketOptions != "0x40810000"             // drop common benign patterns after tuning
 | summarize TicketCount = count(), Services = make_set(ServiceName, 50),
     FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)
     by Account, IpAddress

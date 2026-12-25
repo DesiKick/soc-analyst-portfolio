@@ -37,6 +37,9 @@ extra_css:
 plugins:
   - search
 
+not_in_nav: |
+  /assets/files/enrichment_report.md
+
 markdown_extensions:
   - admonition
   - attr_list
@@ -51,7 +54,11 @@ markdown_extensions:
       line_spans: __span
       pygments_lang_class: true
   - pymdownx.inlinehilite
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.snippets:
       base_path: ["."]
       check_paths: true
@@ -94,5 +101,6 @@ nav:
       - "Lab 09 - Compromised IAM Key in AWS": investigations/lab-09-aws-iam-compromise.md
       - "Lab 10 - Automated IR in AWS": investigations/lab-10-aws-automated-ir.md
       - "Lab 11 - Securing an AI Workload (LLM Security)": investigations/lab-11-aws-llm-security.md
+  - Home Lab: home-lab/index.md
   - Detections: detections.md
   - About & Contact: about.md

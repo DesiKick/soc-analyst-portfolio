@@ -12,10 +12,12 @@ hide:
 <p class="tagline">SOC Analyst &bull; Incident Response &bull; Detection Engineering &bull; Cloud Security (AWS)</p>
 
 <p class="lead">
-Hands-on lab investigations built from raw telemetry. Each one goes from logs, packets, or headers to a verdict and a detection, with the evidence in the repo so you can check my work. 4 years of hands-on incident response, ransomware recovery, and endpoint and cloud defense across US enterprise client sites, now extending into AWS cloud incident response and SOAR automation.
+Hands-on lab investigations built from raw telemetry. Each one goes from logs, packets, or headers to a verdict and a detection, with screenshots or raw data so you can check my work. Nearly 4 years of hands-on incident response, ransomware recovery, and endpoint and cloud defense across US enterprise client sites, now extending into AWS cloud incident response and SOAR automation.
 </p>
 
 [:material-file-account: Resume (PDF)](assets/files/Mian_Talha_Nayyar_Resume.pdf){ .md-button .md-button--primary }
+[:material-file-document: Cover Letter (PDF)](assets/files/Mian_Talha_Nayyar_Cover_Letter.pdf){ .md-button }
+[:material-server-network: Home Lab](home-lab/index.md){ .md-button }
 [:material-folder-search: Browse Investigations](investigations/index.md){ .md-button }
 [:fontawesome-brands-linkedin: LinkedIn](https://www.linkedin.com/in/mian-nayyar){ .md-button }
 [:material-email: Email Me](mailto:talha397@gmail.com){ .md-button }
@@ -26,7 +28,7 @@ Hands-on lab investigations built from raw telemetry. Each one goes from logs, p
   <div><strong>11</strong><span>Lab Investigations</span></div>
   <div><strong>163</strong><span>LSASS Events Triaged</span></div>
   <div><strong>0 / 108</strong><span>Benign Events Alerted</span></div>
-  <div><strong>SC-200</strong><span>Microsoft Certified</span></div>
+  <div><strong>Security+</strong><span>and SC-200 Certified</span></div>
 </div>
 
 ---
@@ -148,7 +150,7 @@ Before the labs, these pages explain the job, how I set up my environment, how I
 
     ---
 
-    Built an EventBridge + Lambda pipeline that auto-disables a compromised key the moment it misbehaves. Attacked it with a stolen key launching EC2, and watched the key get killed in under two minutes, no analyst involved. The automation layer on top of Lab 09.
+    Built an EventBridge + Lambda pipeline that auto-disables a compromised key the moment it misbehaves. Attacked it with a stolen key launching EC2, and confirmed the key was disabled in under two minutes, no analyst involved. The automation layer on top of Lab 09.
 
     `AWS` `EventBridge` `Lambda` `Automation (SOAR)` `T1078 / T1496`
 
@@ -158,7 +160,7 @@ Before the labs, these pages explain the job, how I set up my environment, how I
 
     ---
 
-    Built a monitored LLM support bot, attacked it with prompt injection until it leaked an internal secret (OWASP LLM01), then caught the breach in CloudWatch, fired an auto-alarm, and shut it down with a guardrail. AI security on real AWS telemetry, mapped to the OWASP LLM Top 10 and NIST AI RMF.
+    Built a monitored support bot around a simulated LLM, attacked it with prompt injection until it leaked an internal secret (OWASP LLM01), then caught the breach in CloudWatch, fired an auto-alarm, and shut it down with a guardrail. The AWS logging, alarm, and detections are real; the model is simulated. Mapped to the OWASP LLM Top 10 and NIST AI RMF.
 
     `AWS` `AI Security` `OWASP LLM Top 10` `CloudWatch` `NIST AI RMF`
 
@@ -235,6 +237,7 @@ Before the labs, these pages explain the job, how I set up my environment, how I
     [:octicons-arrow-right-24: Read Investigation](investigations/lab-01-windows-process.md)
 
 </div>
+
 ---
 
 ## How Each Lab Is Built
@@ -249,22 +252,13 @@ Every investigation follows the same structure as a SOC ticket:
 
 ---
 
-## Roadmap
+## What's Next
 
-| Module | Focus | Tooling / Telemetry | Status |
+All 11 labs above are complete. This is what I'm working on now:
+
+| Next | Focus | Tooling / Telemetry | Status |
 | :--- | :--- | :--- | :--- |
-| **Lab 01** | Windows Process Auditing & Execution | Event Viewer, Event ID 4688, Process Trees | <span class="pill done">Complete</span> |
-| **Lab 02** | Network Traffic & HTTP Stream Reconstruction | Wireshark, PCAP, Follow TCP Stream | <span class="pill done">Complete</span> |
-| **Lab 03** | LSASS Credential Dumping | Splunk SIEM, Sysmon Event ID 10, SPL | <span class="pill done">Complete</span> |
-| **Lab 04** | Inbound Phishing & Header Forensics | RFC 822 Headers, CyberChef, Defanging | <span class="pill done">Complete</span> |
-| **Lab 05** | Windows Authentication & Brute Force Logic | KQL, Azure Data Explorer, Event ID 4625/4624 | <span class="pill done">Complete</span> |
-| **Lab 06** | Python IOC Enrichment Tool | Python 3, VirusTotal API, AbuseIPDB | <span class="pill done">Complete</span> |
-| **Lab 07** | Brute Force on a Real AD Domain | VirtualBox, Windows Server DC, PowerShell, Event ID 4625/4624 | <span class="pill done">Complete</span> |
-| **Lab 08** | Kerberoasting Detection | Active Directory, Event ID 4769, RC4 | <span class="pill done">Complete</span> |
-| **Lab 09** | Compromised IAM Key: AWS Detection & IR | AWS, CloudTrail (multi-region), IAM, S3 data events | <span class="pill done">Complete</span> |
-| **Lab 10** | Automated IR: Auto-Containing a Stolen Key | AWS EventBridge, Lambda (Python), CloudTrail, IAM | <span class="pill done">Complete</span> |
-| **Lab 11** | Securing an AI Workload: Prompt Injection Detection | CloudWatch Logs, Metric Filter + Alarm, IAM, Python | <span class="pill done">Complete</span> |
-| **Lab 07 v2** | Ship the AD logs to Sentinel for a cloud incident | Azure Monitor Agent, Microsoft Sentinel | <span class="pill wip">Planned</span> |
-| **Lab 08** | Kerberoasting Attack & Detection Engineering | Impacket `GetUserSPNs`, Event ID 4769 (RC4 0x17), SPL/KQL | <span class="pill wip">Planned</span> |
-| **Lab 13** | Endpoint Persistence Hunting with Sysmon & Atomic Red Team | Sysmon (SwiftOnSecurity), Event ID 4698, Splunk Dashboard | <span class="pill wip">Planned</span> |
-| **Lab 12** | C2 Beacon Hunting with Zeek & RITA | Zeek Network Logs, RITA Jitter Scoring, Wireshark | <span class="pill wip">Planned</span> |
+| **[Enterprise Home Lab](home-lab/index.md)** | A segmented company-style network I build, attack, and monitor myself | Proxmox, OPNsense, Security Onion, Active Directory, Kali | <span class="pill wip">Building Phase 1</span> |
+| **Lab 07 v2** | Send the AD logs to a cloud SIEM and raise a real incident | Azure Monitor Agent, Microsoft Sentinel | <span class="pill wip">Planned</span> |
+| **Lab 12** | C2 beacon hunting | Zeek network logs, RITA, Wireshark | <span class="pill wip">Planned</span> |
+| **Lab 13** | Endpoint persistence hunting | Sysmon, Atomic Red Team, Event ID 4698 | <span class="pill wip">Planned</span> |

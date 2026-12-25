@@ -1,5 +1,6 @@
 // Failed logons followed by success (T1110.001)
-// Status: join logic tested on simulated data in Azure Data Explorer; not yet run on live Sentinel
+// Status: join logic tested on simulated data in Azure Data Explorer; pattern confirmed in real AD logs (Lab 07);
+//         not yet run on live Sentinel
 let lookback = 1h;
 let failureThreshold = 10;
 let successWindow = 10m;

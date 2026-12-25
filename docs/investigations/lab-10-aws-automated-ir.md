@@ -15,9 +15,9 @@ title: "Lab 10: Automated IR - Auto-Containing a Stolen Key in AWS"
     I built an automated incident-response pipeline in AWS: EventBridge watches for a stolen key misbehaving, and the instant it does, a Lambda function automatically disables that key. I then attacked it with a leaked credential and watched the key get killed on its own. This is the automation layer on top of the manual investigation from [Lab 09](lab-09-aws-iam-compromise.md).
 
 !!! abstract "In plain English"
-    **What this is:** In [Lab 09](lab-09-aws-iam-compromise.md) I caught a stolen AWS key by reading logs after the fact. That is slow, an attacker can do a lot of damage before an analyst notices. This lab makes the response **automatic**: the moment a stolen key does something suspicious, the system disables it by itself, in seconds, 24/7, no analyst needed.
+    **What this is:** In [Lab 09](lab-09-aws-iam-compromise.md) I caught a stolen AWS key by reading logs after the fact. That is slow, an attacker can do a lot of damage before an analyst notices. This lab makes the response **automatic**: the moment a stolen key does something suspicious, the system disables it by itself, 24/7, no analyst needed.
 
-    **Why it matters:** The number-one thing attackers do with a stolen AWS key is spin up expensive servers to mine cryptocurrency. Every minute counts. Automated containment turns a response time of "whenever someone notices" into "a few seconds."
+    **Why it matters:** The number-one thing attackers do with a stolen AWS key is spin up expensive servers to mine cryptocurrency. Every minute counts. Automated containment turns a response time of "whenever someone notices" into "a minute or two."
 
     **What I did:** Built a rule that watches for a key trying to launch servers, wired it to a small program (a Lambda function) that disables the key, then played the attacker and watched my own defense shut me down.
 
@@ -144,7 +144,7 @@ CONTAINED: disabled AKIA...QMTVF7 for dev-backup-svc (trigger: RunInstances)
 ## 7. Verdict and the automation's place
 
 !!! danger "Verdict: True Positive | High | Stolen credential attempting resource hijacking, auto-contained"
-    A service account with no EC2 permissions attempted to launch instances, a strong indicator of a compromised key being used for cryptojacking. The automated responder disabled the credential before any compute was launched.
+    A service account with no EC2 permissions attempted to launch instances, a strong indicator of a compromised key being used for cryptojacking. The launch itself failed because the test used a fake image ID, so no compute ran. CloudTrail still recorded the attempt, and the responder disabled the credential on that signal.
 
 **Where automation fits in incident response:** automated containment is powerful but must be used only on **high-confidence** signals, with a safety allow-list, so it never disrupts legitimate work. A service account suddenly trying to launch EC2 is high-confidence. For lower-confidence signals you alert a human instead. The judgment of *what* to automate is the security-engineering skill; the Lambda is just the hands.
 
@@ -152,7 +152,7 @@ CONTAINED: disabled AKIA...QMTVF7 for dev-backup-svc (trigger: RunInstances)
 
 ## 8. Takeaways
 
-- **Automated containment turns response time from minutes or hours into seconds**, which for a stolen key can be the difference between a non-event and a large bill or breach.
+- **Automated containment cuts response time from hours to a minute or two**, which for a stolen key can be the difference between a non-event and a large bill or breach.
 - **Automate only high-confidence signals, and always include a safety allow-list.** A responder that locks out legitimate users is worse than none.
 - **Least privilege applies to the responder**, not just to users. The Lambda can disable keys and nothing else.
 - **Verify region and guardrails first.** `AWS_REGION` precedence and region-scoped SCPs can silently break a pipeline.

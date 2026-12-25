@@ -103,6 +103,12 @@ Each lab in this portfolio is one slice of the work above, documented the way I 
 | [03 LSASS Credential Dumping](../investigations/lab-03-splunk-lsass.md) | A full threat hunt: investigation, timeline, verdict, and a tested detection |
 | [04 Phishing](../investigations/lab-04-phishing-analysis.md) | Triaging the most common attack: malicious email |
 | [05 Brute Force](../investigations/lab-05-sentinel-bruteforce.md) | Writing and testing detection logic, and finding its blind spots |
+| [06 IOC Enrichment](../investigations/lab-06-python-enrichment.md) | Automating a repetitive triage step, with tests |
+| [07 AD Brute Force](../investigations/lab-07-ad-bruteforce.md) | Building a domain and confirming an attack in its real logs |
+| [08 Kerberoasting](../investigations/lab-08-kerberoasting.md) | Catching a quiet identity attack by its one visible sign |
+| [09 AWS Key Compromise](../investigations/lab-09-aws-iam-compromise.md) | Investigating and containing a cloud breach end to end |
+| [10 Automated IR](../investigations/lab-10-aws-automated-ir.md) | Containing a high-confidence threat automatically |
+| [11 AI Workload](../investigations/lab-11-aws-llm-security.md) | Monitoring a new kind of system with the same detection method |
 
 New to the terms? The [Glossary](glossary.md) explains every one in plain English.
 
@@ -112,7 +118,7 @@ New to the terms? The [Glossary](glossary.md) explains every one in plain Englis
 
 | Timeframe | Goal |
 | :--- | :--- |
-| **Now** | Finishing CompTIA Security+ |
-| **Next labs** | Build an Active Directory home lab, rerun Lab 05 on real Microsoft Sentinel data, publish a Python IOC enrichment tool, and hunt command-and-control beacons in network data |
+| **Now** | Building Phase 1 of my [enterprise home lab](../home-lab/index.md) |
+| **Next labs** | Send Active Directory logs to Microsoft Sentinel, hunt command-and-control beacons with Zeek, and hunt endpoint persistence with Sysmon |
 | **Skills I'm deepening** | Detection engineering (writing and testing rules across Splunk, Sentinel, and Sigma), cloud and identity security (Entra ID sign-in attacks), and incident response leadership |
 | **Where that leads** | Senior SOC and incident response work, where I can own investigations end to end and build the detections the rest of the team relies on |

@@ -170,13 +170,17 @@ SecurityEvent
 | where TimeGenerated > ago(1h)
 | where EventID == 4625 and LogonType in (3, 10)
 | where isnotempty(IpAddress) and IpAddress !in ("-", "127.0.0.1", "::1")
-| summarize Attempts = count(), DistinctAccounts = dcount(TargetUserName),
-    Accounts = make_set(TargetUserName, 25) by IpAddress, bin(TimeGenerated, 15m)
-| where DistinctAccounts >= 5 and Attempts <= DistinctAccounts * 3
+| summarize AttemptsPerAccount = count() by IpAddress, TargetUserName, bin(TimeGenerated, 15m)
+| where AttemptsPerAccount <= 3                     // ignore accounts being hammered; that is brute force
+| summarize DistinctAccounts = count(), Attempts = sum(AttemptsPerAccount),
+    Accounts = make_set(TargetUserName, 25) by IpAddress, TimeGenerated
+| where DistinctAccounts >= 5
 ```
 
 !!! info "Validation status"
     Both rules are written for the Sentinel `SecurityEvent` schema. They have **not yet been run against live Sentinel data**. Thresholds (10 failures, 5 accounts) are starting points that would need tuning against a real baseline.
+
+    **Rule fix:** the first spray rule compared total failures to total accounts. When one source brute forces one account and also sprays others, as in [Lab 07](lab-07-ad-bruteforce.md), the brute force hid the spray. The rule now counts attempts per account first.
 
 ---
 

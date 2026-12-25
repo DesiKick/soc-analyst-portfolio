@@ -1,0 +1,6 @@
+``` Office application spawning a command shell (T1059, T1204.002). Status: logic only (Lab 01) ```
+index=wineventlog EventCode=4688
+| eval parent=lower(Creator_Process_Name), child=lower(New_Process_Name)
+| where match(parent, "\\\\(winword|excel|powerpnt|outlook|onenote)\.exe$")
+    AND match(child, "\\\\(cmd|powershell|pwsh|wscript|cscript|mshta|rundll32|regsvr32)\.exe$")
+| table _time host Account_Name parent child Process_Command_Line

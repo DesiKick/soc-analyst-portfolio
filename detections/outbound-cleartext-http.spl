@@ -1,0 +1,5 @@
+``` Outbound cleartext HTTP with an unusual user agent (T1071.001). Status: logic only (Lab 02) ```
+index=proxy dest_port=80
+| where NOT match(http_user_agent, "(?i)(mozilla|windows-update|microsoft)")
+| stats count values(url) as urls dc(dest) as destinations by src http_user_agent
+| where count > 5

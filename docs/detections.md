@@ -11,9 +11,12 @@ Detection rules built during the investigations and mapped to MITRE ATT&CK. Sour
 | **Suspicious LSASS Memory Access** | Splunk SPL, Sigma | T1003.001 | 163 LSASS access events (55 alerts: 54 confirmed, 1 needs context; 0 of 108 benign events alerted) | [Lab 03: Splunk SIEM](investigations/lab-03-splunk-lsass.md) |
 | **Office Binary Spawning Shell** | Splunk SPL | T1059, T1204.002 | Logic only, not yet tested on attack data | [Lab 01: Process Auditing](investigations/lab-01-windows-process.md) |
 | **Outbound Cleartext HTTP Workstation** | Splunk SPL, Wireshark | T1071.001 | Logic only, not yet tested on attack data | [Lab 02: Network Traffic](investigations/lab-02-network-traffic.md) |
-| **Failed Logons Followed by Success** | KQL (Sentinel) | T1110.001 | Join logic tested on simulated data in Azure Data Explorer; not yet run on live Sentinel | [Lab 05: Brute Force](investigations/lab-05-sentinel-bruteforce.md) |
-| **Password Spraying from One Source** | KQL (Sentinel) | T1110.003 | Logic only, not yet tested on attack data | [Lab 05: Brute Force](investigations/lab-05-sentinel-bruteforce.md) |
-| **Kerberoasting (RC4 Service Tickets)** | KQL (Sentinel) | T1558.003 | Validated on a real AD domain in Lab 08 | [Lab 08: Kerberoasting](investigations/lab-08-kerberoasting.md) |
+| **Failed Logons Followed by Success** | KQL (Sentinel) | T1110.001 | Join logic tested on simulated data in Azure Data Explorer; pattern confirmed in real AD logs (Lab 07); not yet run on live Sentinel | [Lab 05: Brute Force](investigations/lab-05-sentinel-bruteforce.md) |
+| **Password Spraying from One Source** | KQL (Sentinel) | T1110.003 | Logic only; corrected after Lab 07 showed the first version missed a mixed attack | [Lab 05: Brute Force](investigations/lab-05-sentinel-bruteforce.md) |
+| **Kerberoasting (RC4 Service Tickets)** | KQL (Sentinel) | T1558.003 | RC4 logic validated on a real AD domain with PowerShell; KQL not yet run in Sentinel | [Lab 08: Kerberoasting](investigations/lab-08-kerberoasting.md) |
+| **Denied IAM Privilege Escalation** | AWS EventBridge | T1098 | Attack event confirmed in CloudTrail; rule pattern not yet deployed | [Lab 09: AWS Key Compromise](investigations/lab-09-aws-iam-compromise.md) |
+| **Stolen Key Launching Compute** | AWS EventBridge + Lambda | T1078.004, T1496 | Fired on a live test and disabled the key | [Lab 10: Automated IR](investigations/lab-10-aws-automated-ir.md) |
+| **LLM Secret Leak** | CloudWatch metric filter + alarm | OWASP LLM02 | Alarm fired on a live test; model was simulated | [Lab 11: AI Workload](investigations/lab-11-aws-llm-security.md) |
 
 ---
 
@@ -145,9 +148,11 @@ SecurityEvent
 | where TimeGenerated > ago(1h)
 | where EventID == 4625 and LogonType in (3, 10)
 | where isnotempty(IpAddress) and IpAddress !in ("-", "127.0.0.1", "::1")
-| summarize Attempts = count(), DistinctAccounts = dcount(TargetUserName),
-    Accounts = make_set(TargetUserName, 25) by IpAddress, bin(TimeGenerated, 15m)
-| where DistinctAccounts >= 5 and Attempts <= DistinctAccounts * 3
+| summarize AttemptsPerAccount = count() by IpAddress, TargetUserName, bin(TimeGenerated, 15m)
+| where AttemptsPerAccount <= 3                     // ignore accounts being hammered; that is brute force
+| summarize DistinctAccounts = count(), Attempts = sum(AttemptsPerAccount),
+    Accounts = make_set(TargetUserName, 25) by IpAddress, TimeGenerated
+| where DistinctAccounts >= 5
 ```
 
 
@@ -155,7 +160,7 @@ SecurityEvent
 
 ## Kerberoasting: RC4 Service Tickets (KQL)
 
-Flags a user requesting service tickets with weak RC4 encryption, the signature of Kerberoasting. Validated on a real domain in [Lab 08](investigations/lab-08-kerberoasting.md).
+Flags a user requesting service tickets with weak RC4 encryption, the signature of Kerberoasting. The same RC4 logic was validated on a real domain with PowerShell in [Lab 08](investigations/lab-08-kerberoasting.md).
 
 ```kql
 SecurityEvent
@@ -167,4 +172,24 @@ SecurityEvent
     by Account, IpAddress
 | where TicketCount >= 3                            // one user, several RC4 service tickets quickly
 | order by TicketCount desc
+```
+
+---
+
+## Denied IAM Privilege Escalation (AWS EventBridge)
+
+A limited account trying to give itself more access, and being refused, is a strong sign of a stolen key. Full case in [Lab 09](investigations/lab-09-aws-iam-compromise.md).
+
+```json
+--8<-- "detections/aws-iam-denied-escalation.json"
+```
+
+---
+
+## Stolen Key Launching Compute (AWS EventBridge)
+
+Triggers the auto-containment Lambda in [Lab 10](investigations/lab-10-aws-automated-ir.md). In a real account, scope this to service accounts that should never launch servers.
+
+```json
+--8<-- "detections/aws-runinstances-trigger.json"
 ```

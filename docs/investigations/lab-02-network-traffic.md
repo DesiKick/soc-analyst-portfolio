@@ -100,7 +100,7 @@ index=proxy dest_port=80
 ```
 
 !!! info "Status"
-    Logic only. Next step is to run it against a capture with real beaconing (planned for Lab 07).
+    Logic only. Next step is to run it against a capture with real beaconing (planned for Lab 12).
 
 ---
 
