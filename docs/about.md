@@ -37,8 +37,9 @@ My work is owning incidents end to end: scoping a compromise, containing it, reb
 ### IT Contractor, Incident Response and Endpoint Security | Rethinking Consulting Services (RTCS)
 *08/2021 to 06/2025 | US client sites*
 
-* Owned end-to-end incident response across multiple US client sites, running fleet-wide IOC scans and threat hunts with CrowdStrike Falcon (EDR, NG-SIEM, CQL) and SentinelOne to scope compromise and halt ransomware activity.
-* Investigated and contained phishing, BEC, and identity-based alerts across Mimecast and Okta: traced malicious URL clicks, revoked compromised sessions and MFA factors, and purged campaigns org-wide.
+* Responded to ransomware attacks at 40+ client sites, running fleet-wide IOC scans and threat hunts with CrowdStrike Falcon (EDR, NG-SIEM, CQL) and SentinelOne to scope each compromise and stop the spread. Most clients got back to work without paying the ransom.
+* Was the sole responder on site for the first two days of a holiday ransomware attack on 200+ workstations and multiple servers; the company was restored from backups in two weeks.
+* Cut off attacker access by tracing phishing clicks in Mimecast, revoking Okta sessions and MFA factors, and purging malicious email org-wide.
 * Performed forensically sound disk imaging with FTK and collected host, network, and cloud telemetry (AWS, Azure, GCP, Wiz posture alerts) to reconstruct attack timelines and preserve chain of custody.
 * Deployed, tuned, and hardened CrowdStrike Falcon and SentinelOne EDR policies after incidents, cutting false-positive noise while strengthening behavioral detection and ransomware resilience.
 * Led full environment recovery: clean OS deployment, system hardening, Windows patching, and Hyper-V and backup restoration, validating posture before returning systems to production.
